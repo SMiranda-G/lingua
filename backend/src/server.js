@@ -14,15 +14,15 @@ const app = express();
 const PORT = process.env.PORT;
 
 const __dirname = path.resolve();
-// CORS: allow your frontend
+/* 🔑 EXACT origin — must match frontend URL (BACK TO HARDCODE FOR THIS PART)*/
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL,
+    origin: "https://lingua-frontend-livid.vercel.app",
     credentials: true,
-    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+/* IMPORTANT: allow preflight */
+app.options("*", cors());
 
 app.use(express.json());
 app.use(cookieParser());
@@ -40,8 +40,10 @@ app.use("/api/chat", chatRoutes);
 //     res.sendFile(path.join(__dirname, "../frontend", "dist", "index.html"));
 //   });
 // }
-
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-  connectDB();
-});
+// WE SHOULD NOT USE app.listen when in production!
+// app.listen(PORT, () => {
+//   console.log(`Server is running on port ${PORT}`);
+//   connectDB();
+// });
+/* Connect once */
+await connectDB();
