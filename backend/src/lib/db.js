@@ -1,30 +1,23 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI;
+let isConnected = false;
 
-if (!MONGODB_URI) {
-  throw new Error("Please define the MONGODB_URI environment variable");
-}
-
-let cached = global.mongoose;
-
-if (!cached) {
-  cached = global.mongoose = { conn: null, promise: null };
-}
-
-async function connectDB() {
-  if (cached.conn) {
-    return cached.conn;
+export async function connectDB() {
+  if (isConnected) {
+    console.log("MongoDB already connected");
+    return;
   }
 
-  if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI, {
-      bufferCommands: false, // IMPORTANT
-    }).then((mongoose) => mongoose);
+  try {
+    const conn = await mongoose.connect(process.env.MONGO_URI, {
+      dbName: "lingua",
+    });
+
+    isConnected = conn.connection.readyState === 1;
+
+    console.log("MongoDB connected:", conn.connection.host);
+  } catch (error) {
+    console.error("MongoDB connection error:", error);
+    throw error;
   }
-
-  cached.conn = await cached.promise;
-  return cached.conn;
 }
-
-export default connectDB;
