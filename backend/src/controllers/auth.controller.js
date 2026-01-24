@@ -1,5 +1,5 @@
 import { upsertStreamUser } from "../lib/stream.js";
-import connectDB from "../lib/db.js";
+import {connectDB} from "../lib/db.js";
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
 
