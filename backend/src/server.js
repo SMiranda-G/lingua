@@ -47,3 +47,5 @@ app.use("/api/chat", chatRoutes);
 // });
 /* Connect once */
 await connectDB();
+
+export default app;
