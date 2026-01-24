@@ -17,10 +17,11 @@ const __dirname = path.resolve();
 /* 🔑 EXACT origin — must match frontend URL (BACK TO HARDCODE FOR THIS PART)*/
 app.use(
   cors({
-    origin: "https://lingua-frontend-livid.vercel.app",
+    origin: true,
     credentials: true,
   })
 );
+
 /* IMPORTANT: allow preflight */
 app.options("*", cors());
 
