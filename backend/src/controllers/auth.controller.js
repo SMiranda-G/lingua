@@ -1,8 +1,10 @@
 import { upsertStreamUser } from "../lib/stream.js";
+import connectDB from "../lib/db";
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
 
 export async function signup(req, res) {
+  await connectDB(); // <-- THIS MUST BE FIRST
   const { email, password, fullName } = req.body;
 
   try {
@@ -73,6 +75,7 @@ export async function signup(req, res) {
 }
 
 export async function login(req, res) {
+  await connectDB();
   try {
     const { email, password } = req.body;
 
