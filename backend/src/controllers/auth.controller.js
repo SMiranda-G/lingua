@@ -101,8 +101,8 @@ export async function login(req, res) {
     res.cookie("jwt", token, {
       maxAge: 7 * 24 * 60 * 60 * 1000,
       httpOnly: true,
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
-      secure: process.env.NODE_ENV === "production",
+      secure: true,          // REQUIRED on HTTPS
+      sameSite: "none",      // REQUIRED for cross-origin
     });
 
     res.status(200).json({ success: true, user });
