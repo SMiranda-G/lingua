@@ -14,7 +14,7 @@ const app = express();
 const PORT = process.env.PORT;
 
 const __dirname = path.resolve();
-
+// CORS: allow your frontend
 app.use(
   cors({
     origin: process.env.FRONTEND_URL,
@@ -29,13 +29,15 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/chat", chatRoutes);
 
-if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "../frontend/dist")));
+//  But it is trying to serve frontend files (like index.html) → which don’t exist in the backend project
+// so i have to comment this
+// if (process.env.NODE_ENV === "production") {
+//   app.use(express.static(path.join(__dirname, "../frontend/dist")));
 
-  app.get("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend", "dist", "index.html"));
-  });
-}
+//   app.get("*", (req, res) => {
+//     res.sendFile(path.join(__dirname, "../frontend", "dist", "index.html"));
+//   });
+// }
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
