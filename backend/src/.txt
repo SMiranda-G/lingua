@@ -1,0 +1,47 @@
+I found the issues! The 500 errors are likely caused by:
+
+JWT_SECRET_KEY environment variable missing - This would cause errors when signing the token
+MONGO_URI not properly connected - Database connection issues
+Cookie sameSite issue - On production with cross-origin requests
+Let me check your server.js and fix the critical issues:
+
+Edited
+server.js+0-0
+Now fix the cookie sameSite issue for production:
+
+Let me fix both cookie settings at once:
+
+Let me try a different approach:
+
+Read auth.controller.js, lines 50 to 65
+
+Edited
+auth.controller.js+0-0
+Now fix the login cookie:
+
+Edited
+auth.controller.js+0-0
+Perfect! Now the key thing - make sure your Vercel backend environment variables have these CRITICAL variables:
+
+Your Vercel Backend Environment Variables MUST have:
+The 500 errors are likely because:
+
+✅ JWT_SECRET_KEY is missing - causes error when signing tokens
+✅ MONGO_URI is missing - database not connecting
+✅ Cookie sameSite was "strict" - blocks cross-origin cookies (NOW FIXED)
+What to do now:
+Go to your Vercel Backend Project Settings
+
+Click Environment Variables
+
+Make sure ALL of these are set:
+
+FRONTEND_URL (your actual frontend domain)
+JWT_SECRET_KEY (any random string, e.g., abc123randomsecret)
+MONGO_URI (your MongoDB connection string)
+NODE_ENV=production
+Redeploy your backend by pushing a new commit or clicking "Redeploy"
+
+Test signup/login again
+
+The errors should go away once those environment variables are properly set! Let me know what happens. 🚀
